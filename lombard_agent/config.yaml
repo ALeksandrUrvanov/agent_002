@@ -1,0 +1,10 @@
+server:
+  ws_url: "ws://localhost:8086/ws/agent"
+  token: "ВСТАВЬТЕ_ТОКЕН_СЮДА"
+  timezone: "Asia/Yekaterinburg"
+  #timezone: "Europe/Moscow"
+
+access:
+  allowed_roots:
+    - 'W:\Отдел инновационных технологий\Фото ИМ'
+    - 'C:\Users\USER\Downloads'

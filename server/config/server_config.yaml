@@ -1,0 +1,107 @@
+# Шаблон. ${VAR} из окружения.
+
+timezone: "Europe/Moscow"
+# timezone: "Asia/Yekaterinburg"
+
+server:
+  host: "0.0.0.0"       # интерфейс
+  port: 8080            # порт в контейнере
+  ws_path: "/ws/agent"  # путь WebSocket
+
+# Прод: основной — локальный Qwen (сеть llm-network, см. AGENT_CONNECT.md), fallback — OpenRouter.
+llm:
+  provider: "local"
+  fallback_to_openrouter: true
+  temperature: 0.0
+  openrouter:
+    base_url: "https://openrouter.ai/api/v1"
+    api_key: "${OPENROUTER_API_KEY}"
+    model: "google/gemini-3-flash-preview"
+  local:
+    base_url: "http://llm_qwen35b:8082/v1"
+    api_key: "sk-no-key-required"
+    model: "qwen3.5-35b-a3b"
+    enable_thinking: false
+
+telegram:
+  bot_token: "${TG_BOT_TOKEN}"
+  admin_ids: [944848930]
+
+security:
+  token_length: 32              # длина токена клиента
+  pending_action_ttl_minutes: 1440  # TTL подтверждения (мин)
+  max_requests_per_minute: 20   # лимит сообщений/мин на пользователя
+
+scheduler:
+  check_interval_seconds: 60
+  # Запуск в начале заявленной минуты (без искусственной задержки на :01).
+  start_offset_seconds: 0
+  # Небольшой запас на джиттер часов/опроса (сек).
+  due_grace_seconds: 2
+  allowed_tools_in_schedule:
+    - list_folder
+    - find_files
+    - find_folders
+    - search_in_files
+    - read_file
+    - create_folder
+    - write_note
+    - move_file
+    - move_folder
+    - copy_file
+    - copy_folder
+    - rename_path
+    - edit_file
+    - delete_file
+    - delete_files
+    - delete_folder
+    - delete_folders
+    - delete_paths
+    - stat_path
+    - get_file_info
+    - list_scheduled_tasks
+
+audit:
+  log_file: "/app/db/audit.jsonl"
+  log_level: "info"
+  retention_days: 90
+
+storage:
+  db_file: "/app/db/agent.db"
+
+# Инструменты: common — всем, by_department — доп. по отделам. Пока все общие (полный список).
+# После добавления отдела в by_department нужен перезапуск сервера, чтобы подхватить конфиг.
+tools:
+  common:
+    - list_folder
+    - find_files
+    - find_folders
+    - search_in_files
+    - read_file
+    - create_folder
+    - stat_path
+    - get_file_info
+    - list_scheduled_tasks
+    - write_note
+    - edit_file
+    - move_file
+    - move_folder
+    - copy_file
+    - copy_folder
+    - rename_path
+    - delete_file
+    - delete_files
+    - delete_folder
+    - delete_folders
+    - delete_paths
+    - schedule_task
+    - schedule_once
+    - update_task
+    - cancel_task
+  by_department: {}
+  # Пример: раскомментировать, подставить реальные имена инструментов (если такого нет в TOOLS — добавить в tool_definitions и на клиенте), затем перезапустить сервер.
+  # by_department:
+  #   Бухгалтерия:
+  #     - отправка_счета_в_1с
+  #   Финансовый отдел:
+  #     - отправка_отчета_в_1с

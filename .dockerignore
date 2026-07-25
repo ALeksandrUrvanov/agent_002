@@ -1,0 +1,11 @@
+client/
+docs/
+scripts/
+.venv
+.env
+.git
+.idea
+*.md
+server/__pycache__
+server/**/__pycache__
+server/**/*.pyc

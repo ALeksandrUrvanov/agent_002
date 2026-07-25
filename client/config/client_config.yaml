@@ -1,0 +1,13 @@
+# Обязательно: токен и папки доступа (allowed_roots).
+# Корневая папка в allowed_roots даёт доступ к ней и ко всему внутри: подпапкам и файлам.
+
+server:
+  ws_url: "ws://localhost:8086/ws/agent"
+  token: "YOUR_TOKEN_HERE"
+  timezone: "Europe/Moscow"
+  # timezone: "Asia/Yekaterinburg"
+
+access:
+  allowed_roots:
+    - 'W:\Отдел инновационных технологий\Фото ИМ'
+    - 'C:\Users\USER\Downloads'
